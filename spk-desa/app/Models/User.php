@@ -45,8 +45,4 @@ class User extends Authenticatable
         'password' => 'hashed',
     ];
 
-    public function verifikasiDokumen()
-    {
-        return $this->hasMany(VerifikasiDokumen::class, 'id_verifikator');
-    }
 }
