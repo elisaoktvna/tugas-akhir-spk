@@ -14,8 +14,12 @@ class Warga extends Model
         'nik', 'nama', 'alamat', 'rt', 'rw',
         'c1_pendapatan', 'c2_tanggungan', 'c3_status_rumah',
         'c4_aset', 'c5_pekerjaan', 'c6_usia',
-        'file_dokumen', 'status_verifikasi', 'catatan',
+        'dokumen_pendukung', 'status_verifikasi', 'catatan',
         'verified_by', 'skor_akhir'
+    ];
+
+    protected $casts = [
+        'dokumen_pendukung' => 'array',
     ];
 
     /**

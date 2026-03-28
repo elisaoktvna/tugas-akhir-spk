@@ -28,7 +28,7 @@ return new class extends Migration
             $table->integer('c6_usia');
 
             // Bagian Verifikasi Dokumen
-            $table->string('file_dokumen')->nullable();
+            $table->text('dokumen_pendukung')->nullable();
             $table->enum('status_verifikasi', ['pending', 'setuju', 'tolak'])->default('pending');
             $table->text('catatan')->nullable(); // Catatan dari Verifikator
 

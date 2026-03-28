@@ -1,7 +1,13 @@
 <?php
 
-use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\WargaController;
+use App\Http\Controllers\RankingController;
+use App\Http\Controllers\KriteriaController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\PerbandinganController;
 
 /*
 |--------------------------------------------------------------------------
@@ -15,50 +21,65 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('landing-page.index');
 });
 
-Route::get('/login', function () {
-    return view('login');
+// mulaiiii bismillah
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login']);
+    Route::get('/register', [AuthController::class, 'showRegister']);
+    Route::post('/register', [AuthController::class, 'register'])->name('register');
 });
 
-Route::get('/register', function () {
-    return view('register');
+// Auth: Hanya bisa diakses jika sudah login
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    // Dashboard Admin
+    Route::get('/admin/dashboard', [DashboardController::class, 'adminDashboard'])
+        ->middleware('checkRole:admin')
+        ->name('admin.dashboard');
+
+    // Dashboard Verifikator
+    Route::get('/verifikator/dashboard', [DashboardController::class, 'verifikatorDashboard'])
+        ->middleware('checkRole:verifikator')
+        ->name('verifikator.dashboard');
 });
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
+Route::middleware(['auth', 'checkRole:admin'])->group(function () {
+    // user
+    Route::resource('users', UserController::class);
+
+    // kriteria
+    Route::get('/kriteria', [KriteriaController::class, 'index'])->name('kriteria.index');
+    Route::get('/kriteria/{id}/edit', [KriteriaController::class, 'edit'])->name('kriteria.edit');
+    Route::put('/kriteria/{id}', [KriteriaController::class, 'update'])->name('kriteria.update');
+
+    // warga
+    // (Resource)
+    // Ini mencakup:
+    // GET /warga (index)
+    // GET /warga/create (create)
+    // POST /warga (store)
+    // GET /warga/{id}/edit (edit)
+    // PUT /warga/{id} (update)
+    // DELETE /warga/{id} (destroy)
+    Route::resource('warga', WargaController::class);
+
+    // Rute Perbandingan Fuzzy AHP
+    Route::get('/perbandingan', [PerbandinganController::class, 'index'])->name('perbandingan.index');
+    Route::post('/perbandingan/hitung', [PerbandinganController::class, 'hitung'])->name('perbandingan.hitung');
+    Route::get('/perbandingan/detail', [PerbandinganController::class, 'detail'])->name('perbandingan.detail');
+
+    Route::get('/perangkingan', [RankingController::class, 'index'])->name('perangkingan.index');
+    Route::get('/perankingan/pdf', [RankingController::class, 'exportPdf'])->name('ranking.pdf');
+    Route::get('/perankingan/excel', [RankingController::class, 'exportExcel'])->name('ranking.excel');
+    Route::get('/perankingan/{id}/detail', [RankingController::class, 'show'])->name('ranking.show');
 });
 
-Route::get('/admin', function () {
-    return view('admin.admin');
+Route::middleware(['auth', 'checkRole:verifikator'])->group(function () {
+    Route::get('/verifikasi', [WargaController::class, 'verifikasiIndex'])->name('verifikasi.index');
+    Route::get('/verifikasi/{id}', [WargaController::class, 'verifikasiShow'])->name('verifikasi.show');
+    Route::post('/verifikasi/{id}/proses', [WargaController::class, 'verifikasiProses'])->name('verifikasi.proses');
 });
-
-Route::get('/kriteria', function () {
-    return view('kriteria.kriteria');
-});
-
-Route::get('/warga', function () {
-    return view('warga.warga');
-});
-
-Route::get('/perhitungan', function () {
-    return view('perhitungan.perhitungan');
-});
-
-Route::get('/perangkingan', function () {
-    return view('perangkingan.perangkingan');
-});
-
-Route::get('/riwayat', function () {
-    return view('riwayat.riwayat');
-});
-
-Route::get('/verifikasi', function () {
-    return view('verifikasi.verifikasidokumen');
-});
-
-Route::get('/login', [UserController::class, 'formLogin']);
-Route::post('/prosesLogin', [UserController::class, 'login']);
-Route::get('/register', [UserController::class, 'formRegister']);
-Route::post('/prosesRegister', [UserController::class, 'register']);

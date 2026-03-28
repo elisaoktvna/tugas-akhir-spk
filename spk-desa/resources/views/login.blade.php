@@ -1,27 +1,135 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
     <title>Login</title>
-    <link rel="stylesheet" type="text/css" href="{{ asset('assetlogin/css/style.css') }}">
     <link href="https://fonts.googleapis.com/css?family=Poppins:600&display=swap" rel="stylesheet">
     <script src="https://kit.fontawesome.com/a81368914c.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <style>
-        .login-content .register-link {
-            margin-top: 15px;
-            text-align: center;
-            font-size: 14px;
+        * { padding: 0; margin: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; overflow: hidden; background-color: #fff; }
+        .wave { position: fixed; bottom: 0; left: 0; height: 100%; z-index: -1; }
+
+        .container {
+            width: 100vw;
+            height: 100vh;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            padding: 0 2rem;
         }
 
-        .login-content .register-link a {
-            color: #38d39f;
-            font-weight: 500;
-            text-decoration: none;
+        .img { display: flex; justify-content: flex-end; align-items: center; }
+        .img img { width: 500px; }
+
+        .login-content {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            text-align: center;
+            padding-left: 5rem;
+        }
+
+        .login-card {
+            background: #ffffff;
+            width: 380px;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+        }
+
+        .login-card img { height: 100px; margin-bottom: 10px; }
+        .login-card h2 { margin-bottom: 20px; color: #333; text-transform: uppercase; font-size: 2.2rem; }
+
+        .input-div {
+            position: relative;
+            display: grid;
+            grid-template-columns: 7% 93%;
+            margin: 25px 0;
+            padding: 5px 0;
+            border-bottom: 2px solid #d9d9d9;
+        }
+
+        /* Fix Autofill Kotak Biru */
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover,
+        input:-webkit-autofill:focus,
+        input:-webkit-autofill:active {
+            -webkit-box-shadow: 0 0 0 30px white inset !important;
+            -webkit-text-fill-color: #555 !important;
+        }
+
+        .input-div:before, .input-div:after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            width: 0%;
+            height: 2px;
+            background-color: #38d39f;
+            transition: .4s;
+        }
+
+        .input-div:after { right: 50%; }
+        .input-div:before { left: 50%; }
+
+        .input-div.focus:after, .input-div.focus:before { width: 50%; }
+        .input-div.focus > .i > i { color: #38d39f; }
+        .input-div.focus > .div > h5 { top: -5px; font-size: 15px; color: #38d39f; }
+
+        .input-div > .i { color: #d9d9d9; display: flex; justify-content: center; align-items: center; }
+        .input-div > .div { position: relative; height: 45px; }
+        .input-div > .div > h5 {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            font-size: 18px;
+            transition: .3s;
+        }
+
+        .input {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            outline: none;
+            background: none;
+            padding: 0.5rem 0.7rem;
+            font-size: 1.2rem;
+            color: #555;
+            font-family: 'poppins', sans-serif;
         }
 
         .btn {
-            margin-top: 20px;
+            display: block;
+            width: 100%;
+            height: 50px;
+            border-radius: 25px;
+            outline: none;
+            border: none;
+            background-image: linear-gradient(to right, #32be8f, #38d39f);
+            background-size: 200%;
+            font-size: 1.2rem;
+            color: #fff;
+            text-transform: uppercase;
+            margin: 1.5rem 0;
+            cursor: pointer;
+            transition: .5s;
+        }
+
+        .btn:hover { background-position: right; }
+
+        .register-link { font-size: 0.9rem; color: #777; margin-top: 15px; }
+        .register-link a { color: #38d39f; text-decoration: none; font-weight: bold; }
+
+        @media screen and (max-width: 1050px) {
+            .img { display: none; }
+            .container { grid-template-columns: 1fr; }
+            .login-content { justify-content: center; padding-left: 0; }
         }
     </style>
 </head>
@@ -32,40 +140,38 @@
             <img src="{{ asset('assetlogin/img/bg.svg') }}">
         </div>
         <div class="login-content">
-            <form action="index.html" method="POST">
-                <img src="{{ asset('assetlogin/img/avatar.svg') }}">
-                <h2 class="title">Login</h2>
+            <div class="login-card">
+                <form action="{{ route('login') }}" method="POST" autocomplete="off">
+                    @csrf
+                    <img src="{{ asset('assetlogin/img/avatar.svg') }}">
+                    <h2 class="title">Welcome</h2>
 
-                <div class="input-div one">
-                    <div class="i">
-                        <i class="fas fa-user"></i>
+                    <div class="input-div one">
+                        <div class="i"><i class="fas fa-user"></i></div>
+                        <div class="div">
+                            <h5>Username</h5>
+                            <input type="text" class="input" name="username" required>
+                        </div>
                     </div>
-                    <div class="div">
-                        <h5>Username</h5>
-                        <input type="text" class="input" name="username" required>
-                    </div>
-                </div>
 
-                <div class="input-div pass">
-                    <div class="i">
-                        <i class="fas fa-lock"></i>
+                    <div class="input-div pass">
+                        <div class="i"><i class="fas fa-lock"></i></div>
+                        <div class="div">
+                            <h5>Password</h5>
+                            <input type="password" class="input" name="password" required>
+                        </div>
                     </div>
-                    <div class="div">
-                        <h5>Password</h5>
-                        <input type="password" class="input" name="password"  required>
+
+                    <a href="#" style="display: block; text-align: right; text-decoration: none; color: #999; font-size: .8rem;">Forgot Password?</a>
+
+                    <input type="submit" class="btn" value="Login">
+
+                    <div class="register-link">
+                        Belum punya akun? <br>
+                        <a href="{{ url('/register') }}">Daftar Sekarang</a>
                     </div>
-                </div>
-
-                <a href="#">Forgot Password?</a>
-                <input type="submit" class="btn" value="Login">
-
-                <div class="register-link">
-                    <span>
-                        Belum punya akun?
-                        <a href="{{ url('/register') }}">Daftar</a>
-                    </span>
-                </div>
-            </form>
+                </form>
+            </div>
         </div>
     </div>
     <script type="text/javascript" src="{{ asset('assetlogin/js/main.js') }}"></script>

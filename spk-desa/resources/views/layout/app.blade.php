@@ -67,6 +67,9 @@
 		<script src="{{ asset('assetdashboard/vendor/apex/admin/income.js') }}"></script>
 		<script src="{{ asset('assetdashboard/vendor/apex/admin/customers.js') }}"></script>
 
+        {{-- sweet alert --}}
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
 		<!-- Main JS -->
 		<script src="{{ asset('assetdashboard/js/main.js') }}"></script>
         @stack('scripts')

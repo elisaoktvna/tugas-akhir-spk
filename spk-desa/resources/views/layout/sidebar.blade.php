@@ -16,14 +16,14 @@
                 <li class="header-menu">Menu</li>
 
                 <li class="active">
-                    <a href="/dashboard">
+                    <a href="{{ route('admin.dashboard') }}">
                         <i class="icon-devices_other"></i>
                         <span class="menu-text">Dashboard</span>
                     </a>
                 </li>
 
                 <li>
-                    <a href="/admin">
+                    <a href="/users">
                         <i class="icon-user1"></i>
                         <span class="menu-text">Data Pengguna</span>
                     </a>
@@ -51,9 +51,9 @@
                 </li>
 
                  <li>
-                    <a href="/perhitungan">
+                    <a href="/perbandingan">
                         <i class="icon-edit1"></i>
-                        <span class="menu-text">Proses Seleksi</span>
+                        <span class="menu-text">Proses Perbandingan</span>
                     </a>
                 </li>
 

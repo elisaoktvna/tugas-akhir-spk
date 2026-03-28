@@ -8,36 +8,71 @@ use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
-    public function formLogin() {
-        return view('login');
+    public function index()
+    {
+        $users = User::all();
+        return view('admin.index', compact('users'));
     }
 
-    public function login() {
-
+    public function create()
+    {
+        return view('admin.create');
     }
 
-    public function formRegister() {
-        return view('register');
-    }
-
-    public function register(Request $request) {
-        // dd($request->all());
+    public function store(Request $request)
+    {
         $request->validate([
-        'nama_lengkap' => 'required|string|max:255',
-        'username' => 'required|string|unique:users,username',
-        'password' => 'required|string|min:6',
-        'alamat' => 'required',
-    ]);
+            'nama_lengkap' => 'required',
+            'username' => 'required|unique:users',
+            'password' => 'required|min:6',
+            'alamat' => 'required',
+            'role' => 'required'
+        ]);
 
-    User::create([
-        'nama_lengkap' => $request->nama_lengkap,
-        'username' => $request->username,
-        'password' => Hash::make($request->password),
-        'alamat' => $request->alamat,
-        'role' => 'verifikator', //saya buat default
-    ]);
+        User::create([
+            'nama_lengkap' => $request->nama_lengkap,
+            'username' => $request->username,
+            'password' => Hash::make($request->password),
+            'alamat' => $request->alamat,
+            'role' => $request->role,
+        ]);
 
-    return redirect('login')->with('success', 'Akun berhasil dibuat! Silahkan login');
+        return redirect()->route('users.index')->with('success', 'User berhasil ditambahkan');
+    }
 
+    public function edit(User $user)
+    {
+        return view('admin.edit', compact('user'));
+    }
+
+    public function update(Request $request, User $user)
+    {
+        $request->validate([
+            'nama_lengkap' => 'required',
+            'username' => 'required|unique:users,username,'.$user->id,
+            'alamat' => 'required',
+            'role' => 'required'
+        ]);
+
+        $data = [
+            'nama_lengkap' => $request->nama_lengkap,
+            'username' => $request->username,
+            'alamat' => $request->alamat,
+            'role' => $request->role,
+        ];
+
+        // Update password hanya jika diisi
+        if ($request->filled('password')) {
+            $data['password'] = Hash::make($request->password);
+        }
+
+        $user->update($data);
+        return redirect()->route('users.index')->with('success', 'User berhasil diperbarui');
+    }
+
+    public function destroy(User $user)
+    {
+        $user->delete();
+        return redirect()->route('users.index')->with('success', 'User berhasil dihapus');
     }
 }
