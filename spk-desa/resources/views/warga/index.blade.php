@@ -17,9 +17,12 @@
                         <h5 class="mb-0 text-dark">Data Lengkap Calon Penerima Bantuan</h5>
                         <p class="text-muted small mb-0">Total Keseluruhan: <strong>{{ $wargas->total() }}</strong> Data</p>
                     </div>
+                    {{-- HANYA ADMIN YANG BISA TAMBAH DATA --}}
+                    @if(Auth::user()->role == 'admin')
                     <a href="{{ route('warga.create') }}" class="btn btn-success px-4">
                         <i class="icon-plus"></i> Tambah Data
                     </a>
+                    @endif
                 </div>
 
                 <hr>
@@ -70,13 +73,15 @@
                                 <th>Status Verifikasi</th>
                                 <th>Catatan Verifikator</th>
                                 <th>Dokumen Pendukung</th>
+                                {{-- HANYA ADMIN YANG BISA LIHAT HEADER AKSI --}}
+                                @if(Auth::user()->role == 'admin')
                                 <th width="120">Aksi</th>
+                                @endif
                             </tr>
                         </thead>
                         <tbody>
                             @forelse ($wargas as $index => $w)
                             <tr>
-                                {{-- Penomoran otomatis berdasarkan halaman: (Halaman - 1) * PerPage + Index + 1 --}}
                                 <td class="text-center sticky-col">{{ $wargas->firstItem() + $index }}</td>
                                 <td class="font-weight-bold sticky-col text-dark">{{ $w->nama }}</td>
                                 <td><code>{{ $w->nik }}</code></td>
@@ -112,6 +117,8 @@
                                         <span class="text-muted small">Tidak ada dokumen</span>
                                     @endif
                                 </td>
+                                {{-- HANYA ADMIN YANG BISA LIHAT KOLOM TOMBOL EDIT/HAPUS --}}
+                                @if(Auth::user()->role == 'admin')
                                 <td class="text-center">
                                     <div class="d-flex justify-content-center">
                                         <a href="{{ route('warga.edit', $w->id) }}" class="btn btn-primary btn-sm mr-1" title="Edit Data">
@@ -126,10 +133,11 @@
                                         </form>
                                     </div>
                                 </td>
+                                @endif
                             </tr>
                             @empty
                             <tr>
-                                <td colspan="15" class="text-center py-5">Data warga tidak ditemukan.</td>
+                                <td colspan="{{ Auth::user()->role == 'admin' ? 15 : 14 }}" class="text-center py-5">Data warga tidak ditemukan.</td>
                             </tr>
                             @endforelse
                         </tbody>
@@ -142,7 +150,6 @@
                         Menampilkan {{ $wargas->firstItem() ?? 0 }} - {{ $wargas->lastItem() ?? 0 }} dari {{ $wargas->total() }} data
                     </div>
                     <div>
-                        {{-- appends() menjaga agar filter per_page tetap ada saat ganti halaman --}}
                         {{ $wargas->appends(['per_page' => request('per_page')])->links('pagination::bootstrap-4') }}
                     </div>
                 </div>

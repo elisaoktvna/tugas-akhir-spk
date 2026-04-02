@@ -65,17 +65,37 @@ Route::middleware(['auth', 'checkRole:admin'])->group(function () {
     // GET /warga/{id}/edit (edit)
     // PUT /warga/{id} (update)
     // DELETE /warga/{id} (destroy)
-    Route::resource('warga', WargaController::class);
+    // Route::resource('warga', WargaController::class);
 
     // Rute Perbandingan Fuzzy AHP
     Route::get('/perbandingan', [PerbandinganController::class, 'index'])->name('perbandingan.index');
     Route::post('/perbandingan/hitung', [PerbandinganController::class, 'hitung'])->name('perbandingan.hitung');
     Route::get('/perbandingan/detail', [PerbandinganController::class, 'detail'])->name('perbandingan.detail');
+    Route::post('/perhitungan/hapus-pakar', [PerbandinganController::class, 'hapusPakar'])->name('perbandingan.hapus_pakar');
+
+    // Route::get('/perangkingan', [RankingController::class, 'index'])->name('perangkingan.index');
+    // Route::get('/perankingan/pdf', [RankingController::class, 'exportPdf'])->name('ranking.pdf');
+    // Route::get('/perankingan/excel', [RankingController::class, 'exportExcel'])->name('ranking.excel');
+    // Route::get('/perankingan/{id}/detail', [RankingController::class, 'show'])->name('ranking.show');
+});
+
+Route::middleware(['auth', 'checkRole:admin,verifikator'])->group(function () {
+    // warga
+    // (Resource)
+    // Ini mencakup:
+    // GET /warga (index)
+    // GET /warga/create (create)
+    // POST /warga (store)
+    // GET /warga/{id}/edit (edit)
+    // PUT /warga/{id} (update)
+    // DELETE /warga/{id} (destroy)
+    Route::resource('warga', WargaController::class);
 
     Route::get('/perangkingan', [RankingController::class, 'index'])->name('perangkingan.index');
     Route::get('/perankingan/pdf', [RankingController::class, 'exportPdf'])->name('ranking.pdf');
     Route::get('/perankingan/excel', [RankingController::class, 'exportExcel'])->name('ranking.excel');
     Route::get('/perankingan/{id}/detail', [RankingController::class, 'show'])->name('ranking.show');
+
 });
 
 Route::middleware(['auth', 'checkRole:verifikator'])->group(function () {

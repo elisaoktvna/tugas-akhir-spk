@@ -14,10 +14,15 @@ class CheckRole
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
-    public function handle(Request $request, Closure $next, $role): Response
+    public function handle(Request $request, Closure $next, ...$roles): Response
     {
-        if (Auth::check() && Auth::user()->role === $role) {
-            return $next($request);
+        // 1. Cek apakah user sudah login
+        if (Auth::check()) {
+            // 2. Cek apakah role user saat ini ada di dalam array $roles
+            // in_array akan mengecek apakah 'verifikator' ada di ['admin', 'verifikator']
+            if (in_array(Auth::user()->role, $roles)) {
+                return $next($request);
+            }
         }
 
         abort(403, 'Anda tidak memiliki akses ke halaman ini.');

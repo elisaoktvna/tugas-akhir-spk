@@ -15,7 +15,7 @@
                 <i class="icon-user1"></i>
             </div>
             <div class="sale-num">
-                <h3>5</h3>
+                <h3>{{ $countUser }}</h3>
                 <p>Pengguna</p>
             </div>
         </div>
@@ -26,7 +26,7 @@
                 <i class="icon-server"></i>
             </div>
             <div class="sale-num">
-                <h3>120</h3>
+                <h3>{{ $countWarga }}</h3>
                 <p>Data Warga</p>
             </div>
         </div>
@@ -37,7 +37,7 @@
                 <i class="icon-verified_user"></i>
             </div>
             <div class="sale-num">
-                <h3>35</h3>
+                <h3>{{ $countVerif }}</h3>
                 <p>Dokumen Terverifikasi</p>
             </div>
         </div>
@@ -48,7 +48,7 @@
                 <i class="icon-bar-chart"></i>
             </div>
             <div class="sale-num">
-                <h3>89</h3>
+                <h3>{{ $countRanking }}</h3>
                 <p>Hasil Perangkingan</p>
             </div>
         </div>
@@ -94,7 +94,8 @@
             labels: ['Terverifikasi', 'Menunggu', 'Ditolak'],
             datasets: [{
                 label: 'Jumlah',
-                data: [35, 10, 5], // Ganti dengan data dinamis jika perlu
+                // Data dinamis dari controller
+                data: [{{ $countVerif }}, {{ $countPending }}, {{ $countTolak }}],
                 backgroundColor: [
                     'rgba(40, 167, 69, 0.7)',
                     'rgba(255, 193, 7, 0.7)',
@@ -128,7 +129,8 @@
             labels: ['Layak', 'Tidak Layak'],
             datasets: [{
                 label: 'Jumlah Warga',
-                data: [60, 29], // Ganti dengan data dinamis jika perlu
+                // Data dinamis dari controller
+                data: [{{ $chartLayak }}, {{ $chartTidakLayak }}],
                 backgroundColor: [
                     'rgba(0, 123, 255, 0.7)',
                     'rgba(108, 117, 125, 0.7)'
